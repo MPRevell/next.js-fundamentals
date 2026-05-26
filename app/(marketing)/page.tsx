@@ -1,7 +1,17 @@
 import Link from 'next/link'
-import { ArrowRightIcon, LayoutDashboardIcon } from 'lucide-react'
+import {
+  ArrowRightIcon,
+  CheckCircle2Icon,
+  LayoutDashboardIcon,
+} from 'lucide-react'
 
 import Button from '../components/ui/Button'
+
+const courseHighlights = [
+  'App Router pages and layouts',
+  'Server actions for forms',
+  'Protected dashboard workflows',
+]
 
 export default async function LandingPage() {
   return (
@@ -75,6 +85,31 @@ export default async function LandingPage() {
               )}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-gray-200 bg-white dark:border-dark-border-subtle dark:bg-dark-base">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-3">
+          {courseHighlights.map((highlight) => (
+            <div
+              key={highlight}
+              className="flex items-start gap-3 rounded-lg border border-gray-200 bg-gray-50 p-5 dark:border-dark-border-default dark:bg-dark-elevated"
+            >
+              <CheckCircle2Icon
+                className="mt-0.5 h-5 w-5 flex-none text-green-600 dark:text-green-400"
+                aria-hidden="true"
+              />
+              <div>
+                <h2 className="text-base font-semibold text-gray-950 dark:text-white">
+                  {highlight}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-300">
+                  Kept visible on the home screen so the course milestones stay
+                  easy to scan while running on localhost.
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     </div>
