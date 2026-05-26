@@ -13,6 +13,12 @@ const courseHighlights = [
   'Protected dashboard workflows',
 ]
 
+const localStats = [
+  { label: 'Route groups', value: 'Marketing + Auth' },
+  { label: 'Data layer', value: 'Drizzle ORM' },
+  { label: 'Test runner', value: 'Vitest' },
+]
+
 export default async function LandingPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-dark-base">
@@ -110,6 +116,26 @@ export default async function LandingPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-gray-50 dark:bg-dark-high">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <div className="grid gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-dark-border-default dark:bg-dark-elevated md:grid-cols-3">
+            {localStats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-md bg-gray-50 px-4 py-3 dark:bg-dark-base"
+              >
+                <p className="text-xs font-medium uppercase text-gray-500 dark:text-gray-400">
+                  {stat.label}
+                </p>
+                <p className="mt-1 text-sm font-semibold text-gray-950 dark:text-white">
+                  {stat.value}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
