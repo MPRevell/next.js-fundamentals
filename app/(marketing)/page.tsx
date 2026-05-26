@@ -1,41 +1,82 @@
 import Link from 'next/link'
-import { Timestamp } from '../components/Timestamp'
+import { ArrowRightIcon, LayoutDashboardIcon } from 'lucide-react'
+
 import Button from '../components/ui/Button'
 
 export default async function LandingPage() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <main className="flex-1">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
-          <div className="text-center">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-              Issue tracking <br className="hidden sm:block" />
-              <span className="text-purple-600 dark:text-purple-400">
-                simplified.
+    <div className="min-h-screen bg-gray-50 dark:bg-dark-base">
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+        <div>
+          <div className="inline-flex items-center rounded-full border border-purple-200 bg-white px-3 py-1 text-sm font-medium text-purple-700 shadow-sm dark:border-purple-900 dark:bg-dark-elevated dark:text-purple-300">
+            Next.js Fundamentals course project
+          </div>
+          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-gray-950 dark:text-white sm:text-5xl md:text-6xl">
+            Keep every issue moving from idea to done.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600 dark:text-gray-300">
+            Mode is a compact issue tracker built while learning the core
+            patterns of modern Next.js apps, including routes, server actions,
+            auth, data fetching, and deployment.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link href="/signup">
+              <Button
+                size="lg"
+                className="inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+              >
+                Get started
+                <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </Link>
+            <Link href="/dashboard">
+              <Button
+                size="lg"
+                variant="outline"
+                className="inline-flex w-full items-center justify-center gap-2 bg-white sm:w-auto dark:bg-dark-elevated"
+              >
+                <LayoutDashboardIcon className="h-4 w-4" aria-hidden="true" />
+                View dashboard
+              </Button>
+            </Link>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-mode dark:border-dark-border-default dark:bg-dark-elevated">
+          <div className="rounded-md border border-gray-100 bg-gray-50 p-4 dark:border-dark-border-subtle dark:bg-dark-high">
+            <div className="flex items-center justify-between border-b border-gray-200 pb-3 dark:border-dark-border-subtle">
+              <div>
+                <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                  Sprint board
+                </p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  Local development preview
+                </p>
+              </div>
+              <span className="rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-700 dark:bg-green-900 dark:text-green-300">
+                Live
               </span>
-            </h1>
-            <p className="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-gray-600 dark:text-gray-300">
-              A minimal and elegant issue tracking tool for modern teams. Manage
-              your projects with ease.
-            </p>
-            <div className="mt-10">
-              <Link href="/signup">
-                <Button size="lg">Get Started</Button>
-              </Link>
+            </div>
+            <div className="mt-4 space-y-3">
+              {['Design issue cards', 'Protect dashboard routes', 'Ship API routes'].map(
+                (item, index) => (
+                  <div
+                    key={item}
+                    className="flex items-center justify-between rounded-md border border-gray-200 bg-white px-3 py-3 dark:border-dark-border-subtle dark:bg-dark-base"
+                  >
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                      {item}
+                    </span>
+                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
+                      #{index + 1}
+                    </span>
+                  </div>
+                )
+              )}
             </div>
           </div>
         </div>
-      </main>
-
-      <footer className="border-t border-gray-200 dark:border-dark-border-subtle">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-          <div className="text-center text-sm text-gray-500 dark:text-gray-400">
-            <p>
-              © <Timestamp /> Mode. Built for Next.js Fundamentals.
-            </p>
-          </div>
-        </div>
-      </footer>
+      </section>
     </div>
   )
 }
